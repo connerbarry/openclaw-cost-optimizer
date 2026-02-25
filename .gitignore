@@ -1,0 +1,5 @@
+node_modules/
+dist/
+*.js
+cost_log.json
+__pycache__/

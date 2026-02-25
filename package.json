@@ -1,0 +1,17 @@
+{
+  "name": "ai-cost-optimizer",
+  "version": "1.0.0",
+  "description": "Automatically routes LLM requests to the cheapest capable model for OpenClaw",
+  "author": "WCB Consulting",
+  "license": "MIT",
+  "type": "module",
+  "main": "index.ts",
+  "openclaw": {
+    "extensions": [
+      "./index.ts"
+    ]
+  },
+  "dependencies": {
+    "@sinclair/typebox": "^0.34.48"
+  }
+}

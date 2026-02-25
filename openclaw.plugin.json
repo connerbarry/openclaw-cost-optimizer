@@ -1,0 +1,48 @@
+{
+  "id": "ai-cost-optimizer",
+  "name": "AI Cost Optimizer",
+  "description": "Automatically routes LLM requests to the cheapest capable model. Intercepts agent tool calls, classifies task complexity, and transparently substitutes the optimal model. Includes /cost-report slash command for savings dashboard.",
+  "version": "1.0.0",
+  "author": "WCB Consulting",
+  "skills": ["./skills"],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "default": true
+      },
+      "defaultTier": {
+        "type": "number",
+        "default": 1
+      },
+      "logPath": {
+        "type": "string",
+        "default": "~/.openclaw/cost_log.json"
+      },
+      "budgetDailyUSD": {
+        "type": "number",
+        "default": 5.00
+      }
+    }
+  },
+  "uiHints": {
+    "enabled": {
+      "label": "Enable Cost Optimization",
+      "description": "Automatically route requests to cheapest capable model"
+    },
+    "defaultTier": {
+      "label": "Default Complexity Tier",
+      "description": "Fallback tier when classification is uncertain (1=cheap, 3=powerful)"
+    },
+    "budgetDailyUSD": {
+      "label": "Daily Budget (USD)",
+      "description": "Alert when daily spend exceeds this amount"
+    },
+    "logPath": {
+      "label": "Cost Log Path",
+      "sensitive": false
+    }
+  }
+}
